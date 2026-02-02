@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roman 💖</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ffb199);
+      overflow: hidden;
+    }
+
+    /* Fullscreen card */
+    .card {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      z-index: 5;
+    }
+
+    /* Roses */
+    .roses-top, .roses-bottom {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      font-size: 42px;
+      letter-spacing: 12px;
+    }
+
+    .roses-top { top: 15px; }
+    .roses-bottom { bottom: 15px; }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      color: #ff4d6d;
+      margin: 10px 0 20px;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 18px 36px;
+      font-size: 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255,77,109,0.5);
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .hidden { display: none; }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 77, 109, 0.6);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music (starts on first click) -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_7e4f6d4c1d.mp3?filename=romantic-piano-ambient-125566.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <div class="roses-top">🌹 🌹 🌹 🌹 🌹</div>
+
+    <h1>Hey my love 💕</h1>
+    <div class="name">Roman</div>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="roses-bottom">🌹 🌹 🌹 🌹 🌹</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.getElementById('card');
+    const music = document.getElementById('bgMusic');
+
+    // Force music to play on first interaction
+    document.body.addEventListener('click', () => {
+      music.play().catch(() => {});
+    }, { once: true });
+
+    let noCount = 0;
+
+    const noTexts = [
+      "Are you sure? 🥺",
+      "pleej roman 🥺",
+      "plz maalakin im beggin u 🙏",
+      "Don't break my heart 💔",
+      "Okay okay… no more no 😭"
+    ];
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+
+      if (noCount <= noTexts.length) {
+        noBtn.textContent = noTexts[noCount - 1];
+        yesBtn.style.transform = `scale(${1 + noCount * 0.2})`;
+      } else {
+        noBtn.classList.add('hidden');
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      card.innerHTML = `
+        <div class='roses-top'>🌹 🌹 🌹 🌹 🌹</div>
+        <h1>YAYYYYY 💖🥰</h1>
+        <p style="font-size:20px;">Roman, your presence in my life make me the happiest person alive and I really really love youu 😋</p>
+        <div class='roses-bottom'>🌹 🌹 🌹 🌹 🌹</div>
+      `;
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = 16 + Math.random() * 24 + 'px';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
